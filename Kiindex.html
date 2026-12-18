@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUDDHIKA FOODS MONEY MANAGER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e18;color:#edf2fa;font-family:Arial,sans-serif}
+header{background:#111b2b;padding:20px 15px;border-bottom:1px solid #29364b}
+header h2{margin:0;color:#54e6a0}
+header p{color:#9baac0;font-size:12px}
+.container{max-width:900px;margin:auto;padding:14px}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin-bottom:15px}
+.tabs button{white-space:nowrap;background:#192438;color:#c1ccdc;border:1px solid #34435a;padding:12px;border-radius:9px}
+.tabs button.active{background:#087d57;color:white}
+.card{background:#141f30;border:1px solid #28374c;border-radius:13px;padding:15px;margin-bottom:13px}
+.card h3{font-size:14px;color:#b9c9dc;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.amount{font-size:21px;font-weight:bold;margin-top:8px;overflow-wrap:anywhere}
+.green{color:#36e69b}.red{color:#ff646d}.blue{color:#69b5ff}.yellow{color:#ffce64}
+input,select{width:100%;padding:12px;background:#0b1422;border:1px solid #35455d;color:white;border-radius:8px;margin:6px 0 13px;font-size:15px}
+label{font-size:13px;color:#bdcadd}
+.check{display:flex;align-items:center;gap:9px;margin:12px 0}
+.check input{width:19px;height:19px;margin:0}
+button{cursor:pointer}
+.mainbtn{width:100%;padding:14px;background:#08a66e;color:white;border:0;border-radius:9px;font-weight:bold;margin-top:8px}
+.secondary{background:#263750;color:white;border:1px solid #43546c;padding:9px;border-radius:7px}
+.okbtn{background:#087d57;color:white;border:0;padding:11px;border-radius:8px;margin-top:8px}
+.pendingbtn{background:#8c6214;color:white;border:0;padding:10px;border-radius:8px;margin-top:8px}
+.danger{background:#a72f40}
+.small{font-size:12px;color:#94a6bd;line-height:1.6;margin-top:6px}
+.item{padding:13px 0;border-bottom:1px solid #29374a}
+.itemtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:bold}
+.pending{background:#624715;color:#ffd36b}
+.received{background:#07583d;color:#63f3b2}
+.preview{background:#0b1625;padding:12px;border-radius:9px;margin:12px 0}
+.hidden{display:none}
+hr{border:0;border-top:1px solid #29374a;margin:12px 0}
+.footer{text-align:center;color:#687d98;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🌱 BUDDHIKA FOODS</h2>
+<p>PROFESSIONAL MONEY MANAGEMENT SYSTEM | LKR</p>
+</header>
+
+<div class="container">
+
+<div class="tabs">
+<button class="active" onclick="tab('dashboard',this)">📊 Dashboard</button>
+<button onclick="tab('bills',this)">🧾 Bills</button>
+<button onclick="tab('keells',this)">🏦 Keells Bank</button>
+<button onclick="tab('savings',this)">💰 15% Bank</button>
+<button onclick="tab('transactions',this)">💳 Withdraw</button>
+<button onclick="tab('history',this)">📋 History</button>
+<button onclick="tab('backup',this)">⚙️ Backup</button>
+</div>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+
+<div class="card">
+<h3>සියලුම බිල්වල මුළු වටිනාකම</h3>
+<div class="amount blue" id="total">0.00</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Keells 1% අඩු කිරීම</h3>
+<div class="amount red" id="oneTotal">0.00</div>
+</div>
+<div class="card">
+<h3>1% පසු ආදායම</h3>
+<div class="amount blue" id="netTotal">0.00</div>
+</div>
+<div class="card">
+<h3>10% ඉතිරිය</h3>
+<div class="amount green" id="tenTotal">0.00</div>
+</div>
+<div class="card">
+<h3>5% ඉතිරිය</h3>
+<div class="amount green" id="fiveTotal">0.00</div>
+</div>
+</div>
+
+<div class="card">
+<h3>15% මුළු ඉතිරිය</h3>
+<div class="amount green" id="fifteenTotal">0.00</div>
+</div>
+
+<div class="card">
+<h3>වර්තමාන ඉතිරි ශේෂය</h3>
+<div class="amount green" id="balance">0.00</div>
+</div>
+
+<div class="card">
+<h3>🏦 KEELLS BANK</h3>
+<div class="grid">
+<div><p class="small">Pending</p><div class="amount yellow" id="kp">0.00</div></div>
+<div><p class="small">Received</p><div class="amount green" id="kr">0.00</div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>💰 15% BANK DEPOSIT – BOTH BILLS</h3>
+<div class="grid">
+<div><p class="small">Pending Deposit</p><div class="amount yellow" id="sp">0.00</div></div>
+<div><p class="small">Deposited</p><div class="amount green" id="sd">0.00</div></div>
+</div>
+<hr>
+<div class="item">Keells 15% Pending <b id="skp" style="float:right">0.00</b></div>
+<div class="item">Market 15% Pending <b id="smp" style="float:right">0.00</b></div>
+<div class="item">Keells 15% Deposited <b id="skr" style="float:right">0.00</b></div>
+<div class="item">Market 15% Deposited <b id="smr" style="float:right">0.00</b></div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>මුළු එකතු කිරීම්</h3>
+<div class="amount green" id="added">0.00</div>
+</div>
+<div class="card">
+<h3>මුළු අඩු කිරීම්</h3>
+<div class="amount red" id="out">0.00</div>
+</div>
+</div>
+
+<div class="card">
+<h3>බිල් සාරාංශය</h3>
+<div class="item">Keells <b id="kt" style="float:right">0.00</b></div>
+<div class="item">Market <b id="mt" style="float:right">0.00</b></div>
+<div class="item">බිල් ගණන <b id="bc" style="float:right">0</b></div>
+</div>
+</section>
+
+<!-- ADD BILLS -->
+<section id="bills" class="hidden">
+<div class="card">
+<h3>🧾 අලුත් බිලක්</h3>
+
+<label>බිල් වර්ගය</label>
+<select id="type" onchange="preview()">
+<option value="Keells">Keells</option>
+<option value="Market">Market</option>
+</select>
+
+<label>දිනය</label>
+<input type="date" id="date">
+
+<label>බිල් අංකය / විස්තරය</label>
+<input id="note" placeholder="Bill number">
+
+<label>මුළු බිල් මුදල</label>
+<input type="number" id="amount" min="0" step="0.01" placeholder="Rs.">
+
+<div class="check" id="oneCheck">
+<input type="checkbox" id="one" checked>
+<label for="one">Keells 1% අඩු කරන්න (OK)</label>
+</div>
+
+<div class="check">
+<input type="checkbox" id="fifteen" checked>
+<label for="fifteen">15% ඉතිරි කරන්න (OK)</label>
+</div>
+
+<div class="preview">
+<p class="small">1% අඩු කිරීම</p>
+<div class="amount red" id="v1">0.00</div>
+<p class="small">10% ඉතිරිය</p>
+<div class="amount green" id="v10">0.00</div>
+<p class="small">5% ඉතිරිය</p>
+<div class="amount green" id="v5">0.00</div>
+<p class="small">15% මුළු ඉතිරිය</p>
+<div class="amount green" id="v15">0.00</div>
+<p class="small">අතට ඉතිරි මුදල</p>
+<div class="amount blue" id="vnet">0.00</div>
+<p class="small">Keells බැංකුවට ලැබිය යුතු මුදල</p>
+<div class="amount yellow" id="vbank">0.00</div>
+</div>
+
+<button class="mainbtn" onclick="addBill()">+ SAVE BILL</button>
+</div>
+
+<div class="card">
+<h3>ඇතුළත් කළ බිල්</h3>
+<div id="billList"></div>
+</div>
+</section>
+
+<!-- KEELLS BANK -->
+<section id="keells" class="hidden">
+<div class="card">
+<h3>🏦 KEELLS BANK PAYMENT TRACKER</h3>
+<p class="small">කීල්ස් බිල් මුදල් බැංකුවට ලැබුණු විට පමණක් Received කරන්න.</p>
+<div class="grid">
+<div><p class="small">Pending</p><div class="amount yellow" id="kPending">0.00</div></div>
+<div><p class="small">Received</p><div class="amount green" id="kReceived">0.00</div></div>
+</div>
+</div>
+<div class="card">
+<h3>⏳ Pending Bills</h3>
+<div id="kPendingList"></div>
+</div>
+<div class="card">
+<h3>✅ Received Bills</h3>
+<div id="kReceivedList"></div>
+</div>
+</section>
+
+<!-- SAVINGS BANK BOTH KEELLS AND MARKET -->
+<section id="savings" class="hidden">
+<div class="card">
+<h3>💰 15% SAVINGS BANK TRACKER</h3>
+<p class="small">Keells සහ Market දෙවර්ගයේම බිල්වලින් වෙන් කළ 15% මුදල් මෙහි පෙන්වයි.</p>
+<div class="grid">
+<div><p class="small">බැංකුවට දැමීමට ඉතිරි</p><div class="amount yellow" id="sPending">0.00</div></div>
+<div><p class="small">බැංකුවට දැමූ මුදල</p><div class="amount green" id="sReceived">0.00</div></div>
+</div>
+<hr>
+<div class="item">Keells Pending <b id="sKPending" style="float:right">0.00</b></div>
+<div class="item">Market Pending <b id="sMPending" style="float:right">0.00</b></div>
+<div class="item">Keells Deposited <b id="sKReceived" style="float:right">0.00</b></div>
+<div class="item">Market Deposited <b id="sMReceived" style="float:right">0.00</b></div>
+</div>
+
+<div class="card">
+<h3>⏳ PENDING – බැංකුවට දැමීමට ඇති 15%</h3>
+<div id="sPendingList"></div>
+</div>
+
+<div class="card">
+<h3>✅ DEPOSITED – බැංකුවට දැමූ 15%</h3>
+<div id="sReceivedList"></div>
+</div>
+</section>
+
+<!-- WITHDRAW -->
+<section id="transactions" class="hidden">
+<div class="card">
+<h3>💳 මුදල් එකතු කිරීම / ලබාගැනීම</h3>
+
+<label>ගනුදෙනු වර්ගය</label>
+<select id="trType">
+<option value="out">මුදල් ලබාගැනීම</option>
+<option value="in">අමතර මුදල් එකතු කිරීම</option>
+</select>
+
+<label>මුදල</label>
+<input type="number" id="trAmount" min="0" step="0.01">
+
+<label>හේතුව</label>
+<input id="trNote" placeholder="විස්තරය">
+
+<label>දිනය</label>
+<input type="date" id="trDate">
+
+<button class="mainbtn" onclick="addTransaction()">SAVE TRANSACTION</button>
+</div>
+<div class="card">
+<h3>ගනුදෙනු ඉතිහාසය</h3>
+<div id="trList"></div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="hidden">
+<div class="card">
+<h3>සියලුම බිල් ඉතිහාසය</h3>
+<div id="historyBills"></div>
+</div>
+</section>
+
+<!-- BACKUP -->
+<section id="backup" class="hidden">
+<div class="card">
+<h3>⚙️ BACKUP & RESTORE</h3>
+<button class="mainbtn" onclick="backup()">⬇ DOWNLOAD BACKUP</button>
+<label>Backup ගොනුව තෝරන්න</label>
+<input type="file" id="file" accept=".json">
+<button class="mainbtn" onclick="restore()">RESTORE DATA</button>
+<br><br>
+<button class="mainbtn danger" onclick="clearAll()">DELETE ALL DATA</button>
+</div>
+</section>
+
+<div class="footer">BUDDHIKA FOODS © 2026</div>
+</div>
+
+<script>
+const KEY="buddhika_money_manager_v1";
+
+let data;
+try{
+data=JSON.parse(localStorage.getItem(KEY)||'{"bills":[],"transactions":[]}');
+}catch(e){
+data={bills:[],transactions:[]};
+}
+if(!Array.isArray(data.bills))data.bills=[];
+if(!Array.isArray(data.transactions))data.transactions=[];
+
+// Old data support
+data.bills.forEach(b=>{
+if(b.type==="Keells"){
+b.paymentStatus=b.paymentStatus||"pending";
+b.paymentDate=b.paymentDate||"";
+if(b.bankAmount===undefined)b.bankAmount=Number(b.amount)-(Number(b.deduction)||0);
+}
+if(b.reserve===undefined)b.reserve=0;
+if(b.ten===undefined)b.ten=Number(b.reserve)*10/15;
+if(b.five===undefined)b.five=Number(b.reserve)*5/15;
+if(b.depositStatus===undefined)b.depositStatus=Number(b.reserve)>0?"pending":"none";
+b.depositDate=b.depositDate||"";
+});
+
+function today(){
+let d=new Date();
+return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function money(n){
+return "Rs. "+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function val(id){return Number(document.getElementById(id).value)||0}
+function safe(s){
+return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function set(id,v){document.getElementById(id).textContent=v}
+function save(){
+localStorage.setItem(KEY,JSON.stringify(data));
+render();
+}
+function tab(id,btn){
+document.querySelectorAll("section").forEach(x=>x.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+render();
+}
+
+// BILL PREVIEW
+function preview(){
+let type=document.getElementById("type").value;
+let amount=val("amount");
+document.getElementById("oneCheck").style.display=type==="Keells"?"flex":"none";
+
+let deduction=type==="Keells"&&document.getElementById("one").checked?amount*.01:0;
+let after=amount-deduction;
+let reserve=document.getElementById("fifteen").checked?after*.15:0;
+let ten=reserve*10/15;
+let five=reserve*5/15;
+
+set("v1",money(deduction));
+set("v10",money(ten));
+set("v5",money(five));
+set("v15",money(reserve));
+set("vnet",money(after-reserve));
+set("vbank",money(after));
+}
+["amount","one","fifteen","type"].forEach(id=>{
+document.getElementById(id).addEventListener("input",preview);
+document.getElementById(id).addEventListener("change",preview);
+});
+
+// ADD BILL
+function addBill(){
+let type=document.getElementById("type").value;
+let amount=val("amount");
+if(amount<=0){alert("බිල් මුදල ඇතුළත් කරන්න.");return}
+
+let deduction=type==="Keells"&&document.getElementById("one").checked?amount*.01:0;
+let after=amount-deduction;
+let reserve=document.getElementById("fifteen").checked?after*.15:0;
+
+data.bills.unshift({
+id:Date.now(),
+type,
+amount,
+date:document.getElementById("date").value,
+note:document.getElementById("note").value,
+deduction,
+reserve,
+ten:reserve*10/15,
+five:reserve*5/15,
+bankAmount:type==="Keells"?after:0,
+paymentStatus:type==="Keells"?"pending":"none",
+paymentDate:"",
+depositStatus:reserve>0?"pending":"none",
+depositDate:""
+});
+
+document.getElementById("amount").value="";
+document.getElementById("note").value="";
+document.getElementById("one").checked=true;
+document.getElementById("fifteen").checked=true;
+save();
+preview();
+alert("බිල Save කළා!");
+}
+
+// TOTALS
+function totals(){
+let b=data.bills;
+let tr=data.transactions;
+let sum=(arr,fn)=>arr.reduce((s,x)=>s+fn(x),0);
+
+let total=sum(b,x=>Number(x.amount)||0);
+let keells=sum(b.filter(x=>x.type==="Keells"),x=>Number(x.amount)||0);
+let market=sum(b.filter(x=>x.type==="Market"),x=>Number(x.amount)||0);
+let one=sum(b,x=>Number(x.deduction)||0);
+let net=total-one;
+let ten=sum(b,x=>Number(x.ten)||0);
+let five=sum(b,x=>Number(x.five)||0);
+let fifteen=ten+five;
+
+let pendingS=b.filter(x=>Number(x.reserve)>0&&x.depositStatus!=="deposited");
+let depositedS=b.filter(x=>Number(x.reserve)>0&&x.depositStatus==="deposited");
+
+let sKPending=sum(pendingS.filter(x=>x.type==="Keells"),x=>Number(x.reserve)||0);
+let sMPending=sum(pendingS.filter(x=>x.type==="Market"),x=>Number(x.reserve)||0);
+let sKReceived=sum(depositedS.filter(x=>x.type==="Keells"),x=>Number(x.reserve)||0);
+let sMReceived=sum(depositedS.filter(x=>x.type==="Market"),x=>Number(x.reserve)||0);
+
+let kp=b.filter(x=>x.type==="Keells"&&x.paymentStatus!=="received");
+let kr=b.filter(x=>x.type==="Keells"&&x.paymentStatus==="received");
+let kPending=sum(kp,x=>Number(x.bankAmount)||0);
+let kReceived=sum(kr,x=>Number(x.bankAmount)||0);
+
+let added=sum(tr.filter(x=>x.type==="in"),x=>Number(x.amount)||0);
+let out=sum(tr.filter(x=>x.type==="out"),x=>Number(x.amount)||0);
+
+return{
+total,keells,market,one,net,ten,five,fifteen,
+pending:sKPending+sMPending,
+deposited:sKReceived+sMReceived,
+sKPending,sMPending,sKReceived,sMReceived,
+kp,kr,kPending,kReceived,added,out,
+balance:fifteen+added-out
+};
+}
+
+// KEELLS RECEIVED
+function markKeells(id){
+let b=data.bills.find(x=>x.id===id);
+let date=document.getElementById("kd"+id).value;
+if(!date){alert("ලැබුණු දිනය තෝරන්න.");return}
+if(!confirm("කීල්ස් මුදල් බැංකුවට ලැබුණාද?"))return;
+b.paymentStatus="received";
+b.paymentDate=date;
+save();
+}
+function undoKeells(id){
+if(!confirm("නැවත Pending කරන්නද?"))return;
+let b=data.bills.find(x=>x.id===id);
+b.paymentStatus="pending";
+b.paymentDate="";
+save();
+}
+
+// 15% DEPOSIT – BOTH BILL TYPES
+function markSavings(id){
+let b=data.bills.find(x=>x.id===id);
+if(!b||Number(b.reserve)<=0)return;
+let date=document.getElementById("sd"+id).value;
+if(!date){alert("තැන්පත් කළ දිනය තෝරන්න.");return}
+if(!confirm(b.type+" බිලේ 15% වන "+money(b.reserve)+" බැංකුවට දැම්මාද?"))return;
+b.depositStatus="deposited";
+b.depositDate=date;
+save();
+alert("15% බැංකු තැන්පතුව සාර්ථකව සටහන් කළා!");
+}
+function undoSavings(id){
+if(!confirm("නැවත Pending කරන්නද?"))return;
+let b=data.bills.find(x=>x.id===id);
+b.depositStatus="pending";
+b.depositDate="";
+save();
+}
+
+// TRANSACTIONS
+function addTransaction(){
+let amount=val("trAmount");
+let type=document.getElementById("trType").value;
+if(amount<=0){alert("මුදල ඇතුළත් කරන්න.");return}
+if(type==="out"&&amount>totals().balance){
+alert("ඉතිරි ශේෂයට වඩා වැඩි මුදලක් ලබාගත නොහැකියි.");return;
+}
+data.transactions.unshift({
+id:Date.now(),
+type,amount,
+note:document.getElementById("trNote").value,
+date:document.getElementById("trDate").value
+});
+document.getElementById("trAmount").value="";
+document.getElementById("trNote").value="";
+save();
+alert("ගනුදෙනුව Save කළා!");
+}
+
+// DISPLAY
+function billHTML(b){
+return `<div class="item">
+<div class="itemtop"><b>${safe(b.type)} - ${money(b.amount)}</b>
+<button class="secondary" onclick="deleteBill(${b.id})">මකන්න</button></div>
+<div class="small">${safe(b.date)} | ${safe(b.note)}</div>
+<div class="small red">1% අඩු කිරීම: ${money(b.deduction)}</div>
+<div class="small green">15% ඉතිරිය: ${money(b.reserve)}</div>
+<div class="small">10% ${money(b.ten)} | 5% ${money(b.five)}</div>
+<span class="badge ${b.depositStatus==="deposited"?"received":"pending"}">
+${b.depositStatus==="deposited"?"15% DEPOSITED":"15% PENDING"}</span>
+</div>`;
+}
+
+function kHTML(b,received){
+return `<div class="item">
+<div class="itemtop"><b>${safe(b.note||"Keells Bill")}</b>
+<span class="badge ${received?"received":"pending"}">${received?"RECEIVED":"PENDING"}</span></div>
+<div class="small">බිල් දිනය: ${safe(b.date)}</div>
+<div class="small">බිල් මුදල: ${money(b.amount)}</div>
+<div class="small red">1%: ${money(b.deduction)}</div>
+<div class="amount ${received?"green":"yellow"}">${money(b.bankAmount)}</div>
+${received?`
+<div class="small">ලැබුණු දිනය: ${safe(b.paymentDate)}</div>
+<button class="pendingbtn" onclick="undoKeells(${b.id})">නැවත Pending</button>`:
+`<label>බැංකුවට ලැබුණු දිනය</label>
+<input type="date" id="kd${b.id}" value="${today()}">
+<button class="okbtn" onclick="markKeells(${b.id})">✓ Keells මුදල් ලැබුණා</button>`}
+</div>`;
+}
+
+// SAVINGS DISPLAY FOR BOTH
+function sHTML(b,deposited){
+return `<div class="item">
+<div class="itemtop"><b>${safe(b.type)} - ${safe(b.note||"Bill")}</b>
+<span class="badge ${deposited?"received":"pending"}">${deposited?"DEPOSITED":"PENDING"}</span></div>
+<div class="small">බිල් දිනය: ${safe(b.date)}</div>
+<div class="amount ${deposited?"green":"yellow"}">${money(b.reserve)}</div>
+<div class="small">10% කොටස: ${money(b.ten)}</div>
+<div class="small">5% කොටස: ${money(b.five)}</div>
+${deposited?`
+<div class="small green">බැංකුවට දැමූ දිනය: ${safe(b.depositDate)}</div>
+<button class="pendingbtn" onclick="undoSavings(${b.id})">නැවත Pending කරන්න</button>`:
+`<label>බැංකුවට තැන්පත් කළ දිනය</label>
+<input type="date" id="sd${b.id}" value="${today()}">
+<button class="okbtn" onclick="markSavings(${b.id})">✓ 15% බැංකුවට දැම්මා (OK)</button>`}
+</div>`;
+}
+
+function deleteBill(id){
+if(!confirm("බිල මකා දමන්නද?"))return;
+data.bills=data.bills.filter(x=>x.id!==id);
+save();
+}
+function deleteTr(id){
+if(!confirm("ගනුදෙනුව මකා දමන්නද?"))return;
+data.transactions=data.transactions.filter(x=>x.id!==id);
+save();
+}
+
+// RENDER
+function render(){
+let t=totals();
+set("total",money(t.total));
+set("oneTotal",money(t.one));
+set("netTotal",money(t.net));
+set("tenTotal",money(t.ten));
+set("fiveTotal",money(t.five));
+set("fifteenTotal",money(t.fifteen));
+set("balance",money(t.balance));
+
+set("kp",money(t.kPending));
+set("kr",money(t.kReceived));
+set("kPending",money(t.kPending));
+set("kReceived",money(t.kReceived));
+
+set("sp",money(t.pending));
+set("sd",money(t.deposited));
+set("sPending",money(t.pending));
+set("sReceived",money(t.deposited));
+
+set("skp",money(t.sKPending));
+set("smp",money(t.sMPending));
+set("skr",money(t.sKReceived));
+set("smr",money(t.sMReceived));
+
+set("sKPending",money(t.sKPending));
+set("sMPending",money(t.sMPending));
+set("sKReceived",money(t.sKReceived));
+set("sMReceived",money(t.sMReceived));
+
+set("added",money(t.added));
+set("out",money(t.out));
+set("kt",money(t.keells));
+set("mt",money(t.market));
+set("bc",data.bills.length);
+
+let bills=data.bills.map(b=>billHTML(b)).join("");
+document.getElementById("billList").innerHTML=bills||'<p class="small">බිල් නැත.</p>';
+document.getElementById("historyBills").innerHTML=bills||'<p class="small">බිල් නැත.</p>';
+
+document.getElementById("kPendingList").innerHTML=
+t.kp.map(b=>kHTML(b,false)).join("")||'<p class="small green">Pending නැත.</p>';
+document.getElementById("kReceivedList").innerHTML=
+t.kr.map(b=>kHTML(b,true)).join("")||'<p class="small">Received නැත.</p>';
+
+let pendingS=data.bills.filter(b=>Number(b.reserve)>0&&b.depositStatus!=="deposited");
+let depositedS=data.bills.filter(b=>Number(b.reserve)>0&&b.depositStatus==="deposited");
+
+document.getElementById("sPendingList").innerHTML=
+pendingS.map(b=>sHTML(b,false)).join("")||'<p class="small green">Pending 15% මුදල් නැත.</p>';
+
+document.getElementById("sReceivedList").innerHTML=
+depositedS.map(b=>sHTML(b,true)).join("")||'<p class="small">තැන්පතු නැත.</p>';
+
+let tr=data.transactions.map(x=>`
+<div class="item">
+<div class="itemtop"><b class="${x.type==="in"?"green":"red"}">
+${x.type==="in"?"+ එකතු කිරීම":"− ලබාගැනීම"} ${money(x.amount)}</b>
+<button class="secondary" onclick="deleteTr(${x.id})">මකන්න</button></div>
+<div class="small">${safe(x.date)} | ${safe(x.note)}</div>
+</div>`).join("");
+document.getElementById("trList").innerHTML=tr||'<p class="small">ගනුදෙනු නැත.</p>';
+}
+
+// BACKUP
+function backup(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;
+a.download="BUDDHIKA-FOODS-BACKUP.json";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function restore(){
+let f=document.getElementById("file").files[0];
+if(!f){alert("Backup file එක තෝරන්න.");return}
+let r=new FileReader();
+r.onload=function(){
+try{
+let d=JSON.parse(r.result);
+if(!Array.isArray(d.bills)||!Array.isArray(d.transactions))throw Error();
+if(!confirm("Backup එක Restore කරන්නද?"))return;
+data=d;
+data.bills.forEach(b=>{
+if(b.type==="Keells"&&!b.paymentStatus)b.paymentStatus="pending";
+if(b.bankAmount===undefined&&b.type==="Keells")b.bankAmount=Number(b.amount)-(Number(b.deduction)||0);
+if(b.depositStatus===undefined)b.depositStatus=Number(b.reserve)>0?"pending":"none";
+if(b.depositDate===undefined)b.depositDate="";
+});
+save();
+alert("Restore සාර්ථකයි!");
+}catch(e){alert("Backup file එක වැරදියි.");}
+};
+r.readAsText(f);
+}
+
+function clearAll(){
+if(!confirm("සියලුම දත්ත මකන්නද?"))return;
+if(!confirm("නැවත තහවුරු කරන්න."))return;
+data={bills:[],transactions:[]};
+save();
+}
+
+document.getElementById("date").value=today();
+document.getElementById("trDate").value=today();
+preview();
+render();
+</script>
+</body>
+</html>
